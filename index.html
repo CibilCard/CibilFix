@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>6-Step CIBIL Improvement Guide | हिंदी &amp; English</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: #0b192c;
+      font-family: 'Noto Sans Devanagari', 'Inter', -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html[lang="en"] body {
+      font-family: 'Inter', -apple-system, sans-serif;
+    }
+    .funnel-bg {
+      background: radial-gradient(circle at top right, #1d4ed8 0%, #102542 42%, #0b192c 100%);
+      min-height: 100vh;
+    }
+    .step-card {
+      animation: fadeSlide 0.28s ease forwards;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .cta-pulse {
+      animation: softPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35); }
+      50% { box-shadow: 0 10px 32px rgba(245, 158, 11, 0.65); }
+    }
+    .lang-active {
+      background: #f59e0b;
+      color: #0b192c;
+    }
+    .lang-idle {
+      color: #cbd5e1;
+    }
+    .glass-bar {
+      background: rgba(11, 25, 44, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body>
+  <div class="funnel-bg flex flex-col items-center">
+
+    <!-- Sticky Top Header: Progress & Language Switcher -->
+    <header class="sticky top-0 z-30 w-full glass-bar border-b border-white/10">
+      <div class="w-full max-w-[430px] mx-auto px-4 pt-3 pb-2.5">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="text-[11.5px] font-extrabold text-amber-300 tracking-wide" id="step-counter">1 / 6</div>
+
+          <div class="inline-flex items-center bg-white/10 border border-white/20 rounded-full p-0.5" role="group" aria-label="Language toggle">
+            <button type="button" id="lang-hi" class="lang-active text-[11px] font-extrabold px-2.5 py-0.5 rounded-full cursor-pointer transition">हिंदी</button>
+            <button type="button" id="lang-en" class="lang-idle text-[11px] font-extrabold px-2.5 py-0.5 rounded-full cursor-pointer transition">EN</button>
+          </div>
+        </div>
+        <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+          <div id="progress-fill" class="h-full bg-amber-400 rounded-full transition-all duration-300" style="width: 16.67%;"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <div id="main-wrap" class="w-full max-w-[430px] px-4 pt-5 pb-24 flex-1 flex flex-col justify-center">
+
+      <!-- STEP 1: Current Status -->
+      <section id="step-1" class="step-card bg-white rounded-3xl p-5 shadow-2xl">
+        <div class="inline-block bg-blue-50 text-blue-700 text-[11px] font-extrabold px-3 py-1 rounded-full mb-3" data-t="s1Badge">
+          30 सेकंड में सही सलाह
+        </div>
+        <h1 class="text-[22px] font-extrabold text-[#0b192c] leading-[1.32] mb-2" data-t="s1Title">
+          अभी आपकी लोन या CIBIL स्थिति क्या है?
+        </h1>
+        <p class="text-[13px] text-slate-600 mb-4" data-t="s1Sub">
+          सही ऑप्शन पर टैप करें—हम तुरंत बताएंगे कि अब क्या करना चाहिए।
+        </p>
+
+        <div class="space-y-2.5">
+          <button type="button" data-status="high"
+                  class="status-opt w-full text-left bg-slate-50 hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-400 rounded-2xl p-3.5 transition cursor-pointer flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[14px] font-extrabold text-slate-900" data-t="optHighTitle">6–12+ महीने से ओवरड्यू / High DPD</div>
+              <div class="text-[11.5px] text-slate-600 mt-0.5" data-t="optHighSub">कई बार EMI बाउंस हो चुकी है</div>
+            </div>
+            <span class="text-amber-600 text-lg font-bold shrink-0">&#8594;</span>
+          </button>
+
+          <button type="button" data-status="low"
+                  class="status-opt w-full text-left bg-slate-50 hover:bg-emerald-50 border-2 border-slate-200 hover:border-emerald-400 rounded-2xl p-3.5 transition cursor-pointer flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[14px] font-extrabold text-slate-900" data-t="optLowTitle">सिर्फ 1–3 महीने की देरी</div>
+              <div class="text-[11.5px] text-slate-600 mt-0.5" data-t="optLowSub">छोटी-मोटी बाउंसिंग ही हुई है</div>
+            </div>
+            <span class="text-emerald-600 text-lg font-bold shrink-0">&#8594;</span>
+          </button>
+
+          <button type="button" data-status="settled"
+                  class="status-opt w-full text-left bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-400 rounded-2xl p-3.5 transition cursor-pointer flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[14px] font-extrabold text-slate-900" data-t="optSetTitle">सेटलमेंट हो चुका है / स्कोर कम है</div>
+              <div class="text-[11.5px] text-slate-600 mt-0.5" data-t="optSetSub">अब नया लोन नहीं मिल रहा</div>
+            </div>
+            <span class="text-blue-600 text-lg font-bold shrink-0">&#8594;</span>
+          </button>
+
+          <button type="button" data-status="rejected"
+                  class="status-opt w-full text-left bg-slate-50 hover:bg-rose-50 border-2 border-slate-200 hover:border-rose-400 rounded-2xl p-3.5 transition cursor-pointer flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[14px] font-extrabold text-slate-900" data-t="optRejTitle">लोन बार-बार रिजेक्ट हो रहा है</div>
+              <div class="text-[11.5px] text-slate-600 mt-0.5" data-t="optRejSub">अप्लाई करने पर भी अप्रूवल नहीं मिल रहा</div>
+            </div>
+            <span class="text-rose-600 text-lg font-bold shrink-0">&#8594;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 2: Instant Personalized Verdict -->
+      <section id="step-2" class="hidden step-card bg-white rounded-3xl p-5 shadow-2xl">
+        <div id="verdict-pill" class="inline-block bg-amber-100 text-amber-800 text-[11px] font-extrabold px-3 py-1 rounded-full mb-3"></div>
+        <h2 id="verdict-title" class="text-[21px] font-extrabold text-[#0b192c] leading-[1.32] mb-2.5"></h2>
+        <p id="verdict-body" class="text-[13.5px] text-slate-700 leading-relaxed mb-4"></p>
+
+        <div class="bg-[#0b192c] text-white rounded-2xl p-3.5 mb-4">
+          <p class="text-[12.5px] leading-relaxed text-amber-200 font-semibold" data-t="emLine">
+            याद रखें: जो पहले हो चुका है उसे बदला नहीं जा सकता—लेकिन आगे का स्कोर और नया ट्रैक आपके हाथ में है।
+          </p>
+        </div>
+
+        <button type="button" id="to-step-3"
+                class="w-full bg-amber-500 hover:bg-amber-400 text-[#0b192c] font-extrabold text-[15px] py-3.5 rounded-2xl shadow-lg cursor-pointer transition"
+                data-t="s2Btn">
+          अब आगे का सही रास्ता देखें &#8594;
+        </button>
+      </section>
+
+      <!-- STEP 3: Future Goal Micro-Commitment -->
+      <section id="step-3" class="hidden step-card bg-white rounded-3xl p-5 shadow-2xl">
+        <div class="inline-block bg-indigo-50 text-indigo-700 text-[11px] font-extrabold px-3 py-1 rounded-full mb-3" data-t="s3Badge">
+          बस 1 और सवाल
+        </div>
+        <h2 class="text-[21px] font-extrabold text-[#0b192c] leading-[1.32] mb-2" data-t="s3Title">
+          भविष्य में आपको किस काम के लिए लोन की ज़रूरत पड़ सकती है?
+        </h2>
+        <p class="text-[12.5px] text-slate-600 mb-4" data-t="s3Sub">
+          अपना सबसे बड़ा लक्ष्य चुनें:
+        </p>
+
+        <div class="space-y-2.5">
+          <button type="button" data-goal="business"
+                  class="goal-opt w-full text-left bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-500 rounded-2xl p-3.5 text-[14px] font-extrabold text-slate-900 cursor-pointer flex items-center justify-between transition">
+            <span data-t="gBiz">बिज़नेस बढ़ाने के लिए</span>
+            <span class="text-blue-600">&#8594;</span>
+          </button>
+          <button type="button" data-goal="home"
+                  class="goal-opt w-full text-left bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-500 rounded-2xl p-3.5 text-[14px] font-extrabold text-slate-900 cursor-pointer flex items-center justify-between transition">
+            <span data-t="gHome">घर या गाड़ी के लिए</span>
+            <span class="text-blue-600">&#8594;</span>
+          </button>
+          <button type="button" data-goal="emergency"
+                  class="goal-opt w-full text-left bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-500 rounded-2xl p-3.5 text-[14px] font-extrabold text-slate-900 cursor-pointer flex items-center justify-between transition">
+            <span data-t="gEmg">किसी इमरजेंसी में पैसों के लिए</span>
+            <span class="text-blue-600">&#8594;</span>
+          </button>
+          <button type="button" data-goal="other"
+                  class="goal-opt w-full text-left bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-500 rounded-2xl p-3.5 text-[14px] font-extrabold text-slate-900 cursor-pointer flex items-center justify-between transition">
+            <span data-t="gOther">अन्य (किसी और कारण से)</span>
+            <span class="text-blue-600">&#8594;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 4: Direct Zero-Cost Answer -->
+      <section id="step-4" class="hidden step-card bg-white rounded-3xl p-5 shadow-2xl">
+        <div class="inline-block bg-emerald-100 text-emerald-800 text-[11px] font-extrabold px-3 py-1 rounded-full mb-3" data-t="s4Badge">
+          ZERO-COST सॉल्यूशन
+        </div>
+        <h2 class="text-[21px] font-extrabold text-[#0b192c] leading-[1.32] mb-4" data-t="s4Title">
+          बिना 1 रुपया एक्स्ट्रा खर्च किए CIBIL कैसे सुधरेगा?
+        </h2>
+
+        <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 mb-5">
+          <p class="text-[15px] font-bold text-emerald-950 leading-[1.55]" data-t-html="s4Answer">
+            सीधा जवाब है: <strong>CIBIL इंप्रूवमेंट कार्ड</strong> लेकर आप <strong>बिना एक भी रुपया एक्स्ट्रा खर्च किए</strong> अपना CIBIL स्कोर सुधार सकते हैं।
+          </p>
+        </div>
+
+        <button type="button" id="to-step-5"
+                class="w-full bg-amber-500 hover:bg-amber-400 text-[#0b192c] font-extrabold text-[15px] py-3.5 rounded-2xl shadow-lg cta-pulse cursor-pointer transition"
+                data-t="s4Btn">
+          यह कार्ड क्या है और कैसे काम करेगा? &#8594;
+        </button>
+      </section>
+
+      <!-- STEP 5: Enlighten First — What is the CIBIL Improvement Card? -->
+      <section id="step-5" class="hidden step-card bg-white rounded-3xl p-5 shadow-2xl">
+        <div id="goal-summary" class="inline-block bg-blue-50 text-blue-800 text-[11px] font-extrabold px-3 py-1 rounded-full mb-2.5"></div>
+        <h2 class="text-[21px] font-extrabold text-[#0b192c] leading-[1.3] mb-2" data-t="s5Title">
+          आज ही अपनी CIBIL सुधारना शुरू करें!
+        </h2>
+        <p class="text-[13.5px] text-slate-700 leading-relaxed mb-3.5" data-t-html="s5Intro">
+          यह एक खास <strong>CIBIL इंप्रूवमेंट कार्ड</strong> (FD Based Secured Credit Card) है, जिसे आप <strong>एक छोटी FD बनवाकर</strong> बिना किसी इनकम प्रूफ के ले सकते हैं।
+        </p>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5 mb-4 text-[13px] text-slate-800">
+          <div class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">&#10003;</span>
+            <span data-t-html="s5p1"><strong>100% Approval:</strong> कम स्कोर, बाउंसिंग या लोन रिजेक्शन के बाद भी यह कार्ड बन जाता है।</span>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">&#10003;</span>
+            <span data-t-html="s5p2"><strong>₹0 लाइफटाइम फ्री:</strong> कोई जॉइनिंग फीस नहीं, कोई एनुअल फीस नहीं।</span>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">&#10003;</span>
+            <span data-t-html="s5p3"><strong>पैसा सुरक्षित + ब्याज:</strong> आपकी FD पर <strong>7.25% सालाना ब्याज</strong> और RBI Deposit Insurance की सुरक्षा मिलती है।</span>
+          </div>
+        </div>
+
+        <button type="button" id="to-step-6"
+                class="w-full bg-amber-500 hover:bg-amber-400 text-[#0b192c] font-extrabold text-[15px] py-3.5 rounded-2xl border-b-4 border-amber-700 active:border-b-0 cta-pulse cursor-pointer transition mb-2.5"
+                data-t="s5NextBtn">
+          पूरा प्रोसेस और फायदे विस्तार से देखें &#8594;
+        </button>
+
+        <a href="https://wee.bnking.in/c/M2I5YzJmZ" target="_blank" rel="noopener noreferrer"
+           class="block w-full text-center bg-blue-50 hover:bg-blue-100 border border-blue-300 text-blue-900 font-bold text-[13px] py-2.5 rounded-xl transition"
+           data-t="s5SkipApply">
+          सीधे Apply करने के लिए यहाँ क्लिक करें &#8594;
+        </a>
+      </section>
+
+      <!-- STEP 6: Full Self-Explanatory Scrollable Guide -->
+      <section id="step-6" class="hidden step-card bg-white rounded-3xl p-5 shadow-2xl space-y-4">
+        <div>
+          <div class="inline-block bg-blue-50 text-blue-700 text-[11px] font-extrabold px-3 py-1 rounded-full mb-2.5" data-t="s6Badge">
+            पूरी गाइड — स्टेप बाय स्टेप
+          </div>
+          <h2 class="text-[22px] font-extrabold text-[#0b192c] leading-[1.3] mb-2" data-t="s6Title">
+            CIBIL इंप्रूवमेंट कार्ड से स्कोर कैसे बढ़ता है?
+          </h2>
+          <p class="text-[13.5px] text-slate-700 leading-relaxed" data-t-html="s6Intro">
+            अगर आपको अभी तक बैंक से लोन या कार्ड नहीं मिल रहा था, तो यह कार्ड आपका नया पॉज़िटिव रीपेमेंट ट्रैक शुरू करने का सबसे आसान तरीका है। नीचे आसान पॉइंट्स में पूरी प्रक्रिया समझें:
+          </p>
+        </div>
+
+        <!-- Step-by-step full explanation cards -->
+        <div class="space-y-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-6 h-6 rounded-full bg-[#0b192c] text-amber-300 text-[12px] font-extrabold flex items-center justify-center shrink-0">1</span>
+              <h3 class="text-[14px] font-extrabold text-slate-900" data-t="s6h1">FD बनवाएं और 90% लिमिट तुरंत पाएं</h3>
+            </div>
+            <p class="text-[13px] text-slate-700 leading-relaxed pl-8" data-t-html="s6p1">
+              मिनिमम <strong>₹2,000 की FD</strong> बनवाकर आपको तुरंत <strong>90% यानी ₹1,800 की क्रेडिट लिमिट</strong> मिल जाएगी (Same Day यूज़)।
+            </p>
+          </div>
+
+          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3.5">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-[12px] font-extrabold flex items-center justify-center shrink-0">&#9733;</span>
+              <h3 class="text-[14px] font-extrabold text-emerald-950" data-t="s6h4">स्कोर सुधरने के बाद पूरी FD + ब्याज वापस!</h3>
+            </div>
+            <p class="text-[13px] text-emerald-950 leading-relaxed pl-8" data-t-html="s6p4">
+              जब आपका CIBIL स्कोर पूरी तरह सुधर जाए और आपको दूसरे बैंक लोन/कार्ड मिलने लगें, तो आप इस कार्ड को आसानी से बंद करके अपनी <strong>पूरी FD रकम वापस निकाल सकते हैं</strong>—और साथ में उस पर बना <strong>7.25% सालाना ब्याज</strong> भी आपको ही मिलता है। इसलिए यह असल में एक <strong>Zero-Cost</strong> कार्ड बन जाता है।
+            </p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-6 h-6 rounded-full bg-[#0b192c] text-amber-300 text-[12px] font-extrabold flex items-center justify-center shrink-0">2</span>
+              <h3 class="text-[14px] font-extrabold text-slate-900" data-t="s6h2">रोज़ के खर्चों और UPI में इस्तेमाल करें</h3>
+            </div>
+            <p class="text-[13px] text-slate-700 leading-relaxed pl-8" data-t-html="s6p2">
+              सेम डे वर्चुअल कार्ड चालू होने के बाद इसे आप अपने <strong>डेली खर्चों, UPI पेमेंट, बिल भरने और ऑनलाइन शॉपिंग</strong> के लिए इस्तेमाल कर सकते हैं। साथ ही Amazon/Flipkart पर <strong>5% तक कैशबैक</strong>, Plus मेंबरशिप पर UPI पर <strong>2% कैशबैक</strong> और <strong>45 दिन का इंटरेस्ट-फ्री पीरियड</strong> भी मिलता है।
+            </p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-6 h-6 rounded-full bg-[#0b192c] text-amber-300 text-[12px] font-extrabold flex items-center justify-center shrink-0">3</span>
+              <h3 class="text-[14px] font-extrabold text-slate-900" data-t="s6h3">ड्यू डेट से पहले पूरा बिल भरें</h3>
+            </div>
+            <p class="text-[13px] text-slate-700 leading-relaxed pl-8" data-t-html="s6p3">
+              हर महीने लिमिट का सही इस्तेमाल करें और <strong>मंथली ड्यू डेट से पहले पूरा पेमेंट</strong> कर दें। इससे आपकी क्रेडिट रिपोर्ट में हर महीने नया <strong>पॉज़िटिव ट्रैक</strong> जुड़ता जाएगा और आपका स्कोर लगातार ऊपर बढ़ेगा। नियमित और समय पर पेमेंट से <strong>हर महीने 15–20 पॉइंट तक</strong> का सुधार देखा जा सकता है और आप <strong>800 तक</strong> के स्कोर की दिशा में आगे बढ़ सकते हैं।
+            </p>
+          </div>
+
+          <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-3.5">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-[12px] font-extrabold flex items-center justify-center shrink-0">4</span>
+              <h3 class="text-[14.5px] font-extrabold text-blue-950" data-t="s6h5">10 मिनट में अप्लाई करने का छोटा सा स्टेप-बाय-स्टेप प्रोसेस</h3>
+            </div>
+
+            <div class="space-y-2.5 pl-1 border-l-2 border-blue-300 ml-2.5">
+              <div class="pl-3 relative">
+                <span class="absolute -left-[9px] top-1 w-3.5 h-3.5 rounded-full bg-blue-600 border-2 border-blue-50"></span>
+                <div class="text-[10.5px] font-extrabold text-blue-700 uppercase">STEP 1</div>
+                <div class="text-[13px] font-extrabold text-slate-900" data-t="st1Title">Mobile Number और Email डालें</div>
+                <p class="text-[12px] text-slate-700 leading-snug" data-t="st1Body">अपना मोबाइल नंबर और Email ID दर्ज करें और OTP Verification पूरा करें।</p>
+              </div>
+
+              <div class="pl-3 relative">
+                <span class="absolute -left-[9px] top-1 w-3.5 h-3.5 rounded-full bg-blue-600 border-2 border-blue-50"></span>
+                <div class="text-[10.5px] font-extrabold text-blue-700 uppercase">STEP 2</div>
+                <div class="text-[13px] font-extrabold text-slate-900" data-t="st2Title">PAN Card Verification</div>
+                <p class="text-[12px] text-slate-700 leading-snug" data-t="st2Body">अपना PAN Number दर्ज करें। आपकी PAN Details Verify की जाएंगी।</p>
+              </div>
+
+              <div class="pl-3 relative">
+                <span class="absolute -left-[9px] top-1 w-3.5 h-3.5 rounded-full bg-blue-600 border-2 border-blue-50"></span>
+                <div class="text-[10.5px] font-extrabold text-blue-700 uppercase">STEP 3</div>
+                <div class="text-[13px] font-extrabold text-slate-900" data-t="st3Title">FD बनवाएं</div>
+                <p class="text-[12px] text-slate-700 leading-snug" data-t="st3Body">सिर्फ ₹2,000 की FD बनवाकर आवेदन की प्रक्रिया आगे बढ़ाएं।</p>
+              </div>
+
+              <div class="pl-3 relative">
+                <span class="absolute -left-[9px] top-1 w-3.5 h-3.5 rounded-full bg-blue-600 border-2 border-blue-50"></span>
+                <div class="text-[10.5px] font-extrabold text-blue-700 uppercase">STEP 4</div>
+                <div class="text-[13px] font-extrabold text-slate-900" data-t="st4Title">Personal Details भरें</div>
+                <p class="text-[12px] text-slate-700 leading-snug" data-t="st4Body">अपना पूरा नाम, माता-पिता का नाम, Aadhaar Number और अन्य जरूरी जानकारी दर्ज करें।</p>
+              </div>
+
+              <div class="pl-3 relative">
+                <span class="absolute -left-[9px] top-1 w-3.5 h-3.5 rounded-full bg-blue-600 border-2 border-blue-50"></span>
+                <div class="text-[10.5px] font-extrabold text-blue-700 uppercase">STEP 5</div>
+                <div class="text-[13px] font-extrabold text-slate-900" data-t="st5Title">Video KYC पूरी करें</div>
+                <p class="text-[12px] text-slate-700 leading-snug" data-t="st5Body">Video KYC के दौरान अपने पास ये 3 चीजें जरूर रखें:</p>
+                <ul class="mt-1 mb-1 text-[12px] font-semibold text-slate-800 space-y-0.5 pl-4 list-disc">
+                  <li data-t="st5i1">PAN Card</li>
+                  <li data-t="st5i2">एक खाली कागज</li>
+                  <li data-t="st5i3">एक पेन</li>
+                </ul>
+                <p class="text-[11.5px] text-slate-700 leading-snug" data-t="st5Note">बैंक अधिकारी आपकी जानकारी Verify करेंगे।</p>
+              </div>
+
+              <div class="pl-3 relative">
+                <span class="absolute -left-[9px] top-1 w-3.5 h-3.5 rounded-full bg-emerald-600 border-2 border-blue-50"></span>
+                <div class="text-[10.5px] font-extrabold text-emerald-700 uppercase">STEP 6</div>
+                <div class="text-[13px] font-extrabold text-emerald-950" data-t="st6Title">आपका Credit Card तैयार!</div>
+                <p class="text-[12px] text-slate-700 leading-snug" data-t="st6Body">Application Approval और Verification सफलतापूर्वक पूरा होने के बाद आपका Instant Virtual Credit Card उपलब्ध हो जाएगा। Virtual Card से ऑनलाइन इस्तेमाल शुरू कर सकते हैं। Physical Credit Card आपके पते पर भेजा जाएगा।</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Urgency Box -->
+        <div class="bg-[#0b192c] text-white rounded-2xl p-4">
+          <div class="text-[11px] font-extrabold text-amber-300 uppercase tracking-wide mb-1" data-t="urgBadge">आज ही क्यों शुरू करें?</div>
+          <p class="text-[13px] leading-relaxed text-slate-100" data-t-html="urgText">
+            बैंक नया लोन देने से पहले आपके <strong>पिछले 6–12 महीने का नया रीपेमेंट ट्रैक</strong> देखते हैं। आप जितनी देर से शुरू करेंगे, आपका अगला बिज़नेस, होम या इमरजेंसी लोन उतना ही आगे टलता रहेगा। <strong>आज से 10 मिनट देकर शुरुआत करें</strong> ताकि अगले कुछ महीनों में आपका स्कोर खुद बोलने लगे।
+          </p>
+        </div>
+
+        <!-- Primary Apply CTA -->
+        <a href="https://wee.bnking.in/c/M2I5YzJmZ" target="_blank" rel="noopener noreferrer"
+           class="block w-full text-center bg-amber-500 hover:bg-amber-400 text-[#0b192c] font-extrabold text-[16px] py-4 rounded-2xl border-b-4 border-amber-700 active:border-b-0 cta-pulse transition"
+           data-t="applyBtn">
+          अभी Apply करें — 100% Approval &#8594;
+        </a>
+
+        <!-- WhatsApp Help Toggle & Form -->
+        <div class="pt-1">
+          <button type="button" id="toggle-wa"
+                  class="w-full flex items-center justify-center gap-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-400 text-emerald-900 font-bold text-[13px] py-3 rounded-xl cursor-pointer transition">
+            <span class="text-emerald-600"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.88 9.88 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.89 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg></span>
+            <span data-t="waToggle">कोई सवाल है या मदद चाहिए? WhatsApp पर जुड़ें</span>
+          </button>
+
+          <form id="wa-form" class="hidden mt-3 space-y-2.5 bg-slate-50 border border-slate-200 rounded-2xl p-3.5" novalidate>
+            <input type="text" id="wa-name" placeholder="आपका पूरा नाम"
+                   class="w-full bg-white border border-slate-300 focus:border-emerald-600 focus:outline-none rounded-xl px-3 py-2.5 text-[13px] text-slate-900">
+            <input type="tel" id="wa-phone" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"
+                   class="w-full bg-white border border-slate-300 focus:border-emerald-600 focus:outline-none rounded-xl px-3 py-2.5 text-[13px] text-slate-900">
+            <p id="wa-error" class="hidden text-[11.5px] font-semibold text-red-700"></p>
+            <button type="submit"
+                    class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[14px] py-3 rounded-xl cursor-pointer transition">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.88 9.88 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.89 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>
+              <span data-t="waSend">WhatsApp पर मैसेज भेजें &#8594;</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="text-center pt-1 pb-1">
+          <button type="button" id="btn-restart" class="text-[12px] text-slate-500 underline cursor-pointer" data-t="restart">
+            फिर से चेक करें
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Floating Bottom Back Dock (Always accessible on any screen size) -->
+    <nav id="floating-back-bar" class="hidden fixed bottom-0 left-0 right-0 z-40 glass-bar border-t border-white/15 px-4 py-2.5">
+      <div class="w-full max-w-[430px] mx-auto flex items-center justify-between gap-3">
+        <button type="button" id="btn-back"
+                class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white text-[13px] font-extrabold px-4 py-2.5 rounded-xl cursor-pointer transition">
+          &#8592; <span data-t="back">पीछे जाएं</span>
+        </button>
+
+        <a id="dock-apply" href="https://wee.bnking.in/c/M2I5YzJmZ" target="_blank" rel="noopener noreferrer"
+           class="hidden bg-amber-500 hover:bg-amber-400 text-[#0b192c] text-[13px] font-extrabold px-4 py-2.5 rounded-xl shadow-lg transition"
+           data-t="dockApply">
+          Apply Now &#8594;
+        </a>
+        <span id="dock-step-hint" class="text-[12px] font-bold text-slate-300"></span>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var TOTAL_STEPS = 6;
+      var WHATSAPP_NUMBER = '918109893993';
+      var currentStep = 1;
+      var currentLang = 'hi';
+      var selectedStatus = 'high';
+      var selectedGoal = 'business';
+
+      var COPY = {
+        hi: {
+          back: 'पीछे जाएं',
+          dockApply: 'Apply Now \u2192',
+          s1Badge: '30 सेकंड में सही सलाह',
+          s1Title: 'अभी आपकी लोन या CIBIL स्थिति क्या है?',
+          s1Sub: 'सही ऑप्शन पर टैप करें—हम तुरंत बताएंगे कि अब क्या करना चाहिए।',
+          optHighTitle: '6–12+ महीने से ओवरड्यू / High DPD',
+          optHighSub: 'कई बार EMI बाउंस हो चुकी है',
+          optLowTitle: 'सिर्फ 1–3 महीने की देरी',
+          optLowSub: 'छोटी-मोटी बाउंसिंग ही हुई है',
+          optSetTitle: 'सेटलमेंट हो चुका है / स्कोर कम है',
+          optSetSub: 'अब नया लोन नहीं मिल रहा',
+          optRejTitle: 'लोन बार-बार रिजेक्ट हो रहा है',
+          optRejSub: 'अप्लाई करने पर भी अप्रूवल नहीं मिल रहा',
+          emLine: 'याद रखें: जो पहले हो चुका है उसे बदला नहीं जा सकता—लेकिन आगे का स्कोर और नया ट्रैक आपके हाथ में है।',
+          s2Btn: 'अब आगे का सही रास्ता देखें \u2192',
+          s3Badge: 'बस 1 और सवाल',
+          s3Title: 'भविष्य में आपको किस काम के लिए लोन की ज़रूरत पड़ सकती है?',
+          s3Sub: 'अपना सबसे बड़ा लक्ष्य चुनें:',
+          gBiz: 'बिज़नेस बढ़ाने के लिए',
+          gHome: 'घर या गाड़ी के लिए',
+          gEmg: 'किसी इमरजेंसी में पैसों के लिए',
+          gOther: 'अन्य (किसी और कारण से)',
+          s4Badge: 'ZERO-COST सॉल्यूशन',
+          s4Title: 'बिना 1 रुपया एक्स्ट्रा खर्च किए CIBIL कैसे सुधरेगा?',
+          s4Answer: 'सीधा जवाब है: <strong>CIBIL इंप्रूवमेंट कार्ड</strong> लेकर आप <strong>बिना एक भी रुपया एक्स्ट्रा खर्च किए</strong> अपना CIBIL स्कोर सुधार सकते हैं।',
+          s4Btn: 'यह कार्ड क्या है और कैसे काम करेगा? \u2192',
+          s5Title: 'आज ही अपनी CIBIL सुधारना शुरू करें!',
+          s5Intro: 'यह एक खास <strong>CIBIL इंप्रूवमेंट कार्ड</strong> (FD Based Secured Credit Card) है, जिसे आप <strong>एक छोटी FD बनवाकर</strong> बिना किसी इनकम प्रूफ के ले सकते हैं।',
+          s5p1: '<strong>100% Approval:</strong> कम स्कोर, बाउंसिंग या लोन रिजेक्शन के बाद भी यह कार्ड बन जाता है।',
+          s5p2: '<strong>₹0 लाइफटाइम फ्री:</strong> कोई जॉइनिंग फीस नहीं, कोई एनुअल फीस नहीं।',
+          s5p3: '<strong>पैसा सुरक्षित + ब्याज:</strong> आपकी FD पर <strong>7.25% सालाना ब्याज</strong> और RBI Deposit Insurance की सुरक्षा मिलती है।',
+          s5NextBtn: 'पूरा प्रोसेस और फायदे विस्तार से देखें \u2192',
+          s5SkipApply: 'सीधे Apply करने के लिए यहाँ क्लिक करें \u2192',
+          s6Badge: 'पूरी गाइड — स्टेप बाय स्टेप',
+          s6Title: 'CIBIL इंप्रूवमेंट कार्ड से स्कोर कैसे बढ़ता है?',
+          s6Intro: 'नया पॉज़िटिव रीपेमेंट ट्रैक शुरू करने का सबसे आसान तरीका—नीचे संक्षेप में समझें:',
+          s6h1: 'FD बनवाएं और 90% लिमिट तुरंत पाएं',
+          s6p1: 'मिनिमम <strong>₹2,000 की FD</strong> बनवाकर आपको तुरंत <strong>90% यानी ₹1,800 की क्रेडिट लिमिट</strong> मिल जाएगी (Same Day यूज़)।',
+          s6h2: 'रोज़ के खर्चों और UPI में इस्तेमाल करें',
+          s6p2: 'डेली खर्च, <strong>UPI पेमेंट</strong> और ऑनलाइन शॉपिंग में यूज़ करें। 5% तक कैशबैक, UPI पर 2% (Plus) व 45 दिन इंटरेस्ट-फ्री पीरियड।',
+          s6h3: 'ड्यू डेट से पहले पूरा बिल भरें',
+          s6p3: 'ड्यू डेट से पहले पूरा बिल भरें। हर महीने <strong>15–20 पॉइंट तक</strong> सुधार और <strong>800 तक</strong> के स्कोर की दिशा में प्रगति।',
+          s6h4: 'स्कोर सुधरने के बाद पूरी FD + ब्याज वापस!',
+          s6p4: 'स्कोर सुधरने पर कार्ड बंद करें और <strong>पूरी FD + 7.25% सालाना ब्याज</strong> वापस निकालें—असल <strong>Zero-Cost</strong> कार्ड।',
+          s6h5: '10 मिनट में अप्लाई करने का छोटा सा स्टेप-बाय-स्टेप प्रोसेस',
+          st1Title: 'Mobile Number और Email डालें',
+          st1Body: 'अपना मोबाइल नंबर और Email ID दर्ज करें और OTP Verification पूरा करें।',
+          st2Title: 'PAN Card Verification',
+          st2Body: 'अपना PAN Number दर्ज करें। आपकी PAN Details Verify की जाएंगी।',
+          st3Title: 'FD बनवाएं',
+          st3Body: 'सिर्फ ₹2,000 की FD बनवाकर आवेदन की प्रक्रिया आगे बढ़ाएं।',
+          st4Title: 'Personal Details भरें',
+          st4Body: 'अपना पूरा नाम, माता-पिता का नाम, Aadhaar Number और अन्य जरूरी जानकारी दर्ज करें।',
+          st5Title: 'Video KYC पूरी करें',
+          st5Body: 'Video KYC के दौरान अपने पास ये 3 चीजें जरूर रखें:',
+          st5i1: 'PAN Card',
+          st5i2: 'एक खाली कागज',
+          st5i3: 'एक पेन',
+          st5Note: 'बैंक अधिकारी आपकी जानकारी Verify करेंगे।',
+          st6Title: 'आपका Credit Card तैयार!',
+          st6Body: 'Application Approval और Verification सफलतापूर्वक पूरा होने के बाद आपका Instant Virtual Credit Card उपलब्ध हो जाएगा। Virtual Card से ऑनलाइन इस्तेमाल शुरू कर सकते हैं। Physical Credit Card आपके पते पर भेजा जाएगा।',
+          urgBadge: 'आज ही क्यों शुरू करें?',
+          urgText: 'बैंक नया लोन देने से पहले आपके <strong>पिछले 6–12 महीने का नया रीपेमेंट ट्रैक</strong> देखते हैं। आप जितनी देर से शुरू करेंगे, आपका अगला बिज़नेस, होम या इमरजेंसी लोन उतना ही आगे टलता रहेगा। <strong>आज से 10 मिनट देकर शुरुआत करें</strong> ताकि अगले कुछ महीनों में आपका स्कोर खुद बोलने लगे।',
+          applyBtn: 'अभी Apply करें — 100% Approval \u2192',
+          waToggle: 'कोई सवाल है या मदद चाहिए? WhatsApp पर जुड़ें',
+          waSend: 'WhatsApp पर मैसेज भेजें \u2192',
+          restart: 'फिर से चेक करें',
+          waNamePh: 'आपका पूरा नाम',
+          waPhonePh: '10 अंकों का मोबाइल नंबर',
+          waErr: 'कृपया नाम और सही 10 अंकों का मोबाइल नंबर लिखें।',
+          verdicts: {
+            high: {
+              pill: 'सलाह: Settlement करें',
+              pillCls: 'inline-block bg-amber-100 text-amber-800 text-[11px] font-extrabold px-3 py-1 rounded-full mb-3',
+              title: 'पैसा बचाना ही सबसे समझदार फैसला है',
+              body: 'अमाउंट छोटा हो या बड़ा—जब 6–12+ महीने से High DPD और कई बाउंसिंग हो चुकी हो, तो पूरा पैसा भरने पर भी खराब ट्रैक ठीक नहीं होता। इसलिए सेटलमेंट से पैसा बचाएं और उससे नया ट्रैक बनाएं।'
+            },
+            low: {
+              pill: 'सलाह: पूरा अमाउंट भरें',
+              pillCls: 'inline-block bg-emerald-100 text-emerald-800 text-[11px] font-extrabold px-3 py-1 rounded-full mb-3',
+              title: 'सेटलमेंट के धब्बे से अपनी रिपोर्ट बचाएं',
+              body: 'अमाउंट छोटा हो या बड़ा—अभी बाउंसिंग ज़्यादा नहीं हुई है। पूरा पैसा भरकर खाता क्लोज़ करें ताकि रिपोर्ट पर Settled रिमार्क न लगे, और फिर अपने स्कोर को और मज़बूत करें।'
+            },
+            settled: {
+              pill: 'सही समय: नया ट्रैक शुरू करें',
+              pillCls: 'inline-block bg-blue-100 text-blue-800 text-[11px] font-extrabold px-3 py-1 rounded-full mb-3',
+              title: 'अब सिर्फ रुकने से स्कोर नहीं बढ़ेगा',
+              body: 'बैंक पुराने स्कोर से ज़्यादा पिछले 6–12 महीने का नया रीपेमेंट ट्रैक देखते हैं। आज से एक नया पॉज़िटिव ट्रैक शुरू करने पर आपका स्कोर दोबारा तेज़ी से ऊपर जा सकता है।'
+            },
+            rejected: {
+              pill: 'सबसे पहले: रिजेक्शन रोकें',
+              pillCls: 'inline-block bg-rose-100 text-rose-800 text-[11px] font-extrabold px-3 py-1 rounded-full mb-3',
+              title: 'बार-बार अप्लाई करने से स्कोर और गिरता है',
+              body: 'हर लोन रिजेक्शन आपकी रिपोर्ट पर नई हार्ड इन्क्वायरी जोड़ता है। पहले एक मज़बूत रीपेमेंट ट्रैक बनाएं और स्कोर सुधारें, फिर सही समय पर लोन के लिए अप्लाई करें।'
+            }
+          },
+          goalLabels: {
+            business: 'लक्ष्य: बिज़नेस लोन के लिए फिर से पात्र बनें',
+            home: 'लक्ष्य: घर/गाड़ी लोन के लिए मज़बूत स्कोर',
+            emergency: 'लक्ष्य: इमरजेंसी में तुरंत लोन की तैयारी',
+            other: 'लक्ष्य: भविष्य की हर ज़रूरत के लिए तैयार'
+          }
+        },
+        en: {
+          back: 'Go Back',
+          dockApply: 'Apply Now \u2192',
+          s1Badge: 'Right Advice in 30 Seconds',
+          s1Title: 'What is your current loan or CIBIL status?',
+          s1Sub: 'Tap the option that fits you—we will show your exact next step.',
+          optHighTitle: '6\u201312+ Months Overdue / High DPD',
+          optHighSub: 'Multiple EMIs have already bounced',
+          optLowTitle: 'Only 1\u20133 Months Delay',
+          optLowSub: 'Just minor bouncing so far',
+          optSetTitle: 'Already Settled / Low Score',
+          optSetSub: 'Struggling to get a new loan',
+          optRejTitle: 'Loan Gets Rejected Repeatedly',
+          optRejSub: 'Not getting approved even after applying',
+          emLine: 'Remember: You cannot change past mistakes\u2014but your next credit track is completely in your hands.',
+          s2Btn: 'See Your Best Next Step \u2192',
+          s3Badge: 'Just 1 Quick Question',
+          s3Title: 'What might you need a loan for in the future?',
+          s3Sub: 'Pick your biggest goal:',
+          gBiz: 'Growing my business',
+          gHome: 'Buying a home or vehicle',
+          gEmg: 'Emergency funds anytime',
+          gOther: 'Other (some other reason)',
+          s4Badge: 'ZERO-COST SOLUTION',
+          s4Title: 'How can your CIBIL improve with zero extra cost?',
+          s4Answer: 'The simple answer: with the <strong>CIBIL Improvement Card</strong>, you can improve your CIBIL score <strong>without spending a single extra rupee</strong>.',
+          s4Btn: 'What Is This Card & How Does It Work? \u2192',
+          s5Title: 'Start Improving Your CIBIL Today!',
+          s5Intro: 'This is a dedicated <strong>CIBIL Improvement Card</strong> (FD Based Secured Credit Card) that you can get by opening a <strong>small FD</strong>—with no income proof required.',
+          s5p1: '<strong>100% Approval:</strong> Available even with low CIBIL, past bouncing, or loan rejections.',
+          s5p2: '<strong>\u20b90 Lifetime Free:</strong> No joining fee and no annual renewal fee.',
+          s5p3: '<strong>Safe Money + Interest:</strong> Your FD earns <strong>7.25% p.a. interest</strong> with RBI Deposit Insurance protection.',
+          s5NextBtn: 'See Full Process & Benefits in Detail \u2192',
+          s5SkipApply: 'Already ready? Apply directly here \u2192',
+          s6Badge: 'Complete Guide \u2014 Step by Step',
+          s6Title: 'How the CIBIL Improvement Card Boosts Your Score',
+          s6Intro: 'The simplest way to start a fresh positive repayment track—in quick points below:',
+          s6h1: 'Open an FD & Get 90% Credit Limit Immediately',
+          s6p1: 'Start with a <strong>minimum ₹2,000 FD</strong> and immediately get a <strong>90% credit limit — ₹1,800</strong> (same-day use).',
+          s6h2: 'Use It for Daily Expenses & UPI Payments',
+          s6p2: 'Use for daily spends, <strong>UPI payments</strong>, and online shopping. Up to 5% cashback, 2% on UPI (Plus), 45 days interest-free.',
+          s6h3: 'Pay Your Full Bill Before the Due Date',
+          s6p3: 'Pay the full bill before the due date. See steady <strong>15\u201320 points/month</strong> progress toward an <strong>800 score</strong>.',
+          s6h4: 'Withdraw Full FD + Interest After Your Score Improves',
+          s6p4: 'Once your score improves, close the card and withdraw your <strong>full FD + 7.25% p.a. interest</strong>—a truly <strong>Zero-Cost</strong> card.',
+          s6h5: 'Quick 10-Minute Step-by-Step Application Process',
+          st1Title: 'Enter Mobile Number & Email',
+          st1Body: 'Enter your mobile number and Email ID, then complete OTP Verification.',
+          st2Title: 'PAN Card Verification',
+          st2Body: 'Enter your PAN Number. Your PAN details will be verified.',
+          st3Title: 'Open Your FD',
+          st3Body: 'Start with a \u20b92,000 FD to move your application forward.',
+          st4Title: 'Fill Personal Details',
+          st4Body: 'Enter your full name, parents\u2019 names, Aadhaar Number, and other required details.',
+          st5Title: 'Complete Video KYC',
+          st5Body: 'Keep these 3 things ready during Video KYC:',
+          st5i1: 'PAN Card',
+          st5i2: 'A blank sheet of paper',
+          st5i3: 'A pen',
+          st5Note: 'A bank officer will verify your details.',
+          st6Title: 'Your Credit Card Is Ready!',
+          st6Body: 'Once approval and verification are complete, your Instant Virtual Credit Card will be ready for online use. A Physical Credit Card will be sent to your address.',
+          urgBadge: 'Why Start Today?',
+          urgText: 'Lenders look closely at your <strong>last 6\u201312 months of fresh repayment track</strong> before approving new loans. Every month you wait pushes your next business, home, or emergency loan further away. <strong>Take 10 minutes today</strong> so your score starts speaking for you in the coming months.',
+          applyBtn: 'Apply Now \u2014 100% Approval \u2192',
+          waToggle: 'Have a question or need help? Connect on WhatsApp',
+          waSend: 'Send Message on WhatsApp \u2192',
+          restart: 'Start Over',
+          waNamePh: 'Your full name',
+          waPhonePh: '10-digit mobile number',
+          waErr: 'Please enter your name and a valid 10-digit mobile number.',
+          verdicts: {
+            high: {
+              pill: 'Advice: Negotiated Settlement',
+              pillCls: 'inline-block bg-amber-100 text-amber-800 text-[11px] font-extrabold px-3 py-1 rounded-full mb-3',
+              title: 'Saving your capital is the smarter move',
+              body: 'Small or large balance\u2014after 6\u201312+ months of High DPD and repeated bounces, paying in full does not fix the damaged track. Settle, save money, and start a fresh track.'
+            },
+            low: {
+              pill: 'Advice: Pay in Full',
+              pillCls: 'inline-block bg-emerald-100 text-emerald-800 text-[11px] font-extrabold px-3 py-1 rounded-full mb-3',
+              title: 'Protect your report from a Settled remark',
+              body: 'Small or large balance\u2014since bouncing is still minor, clear the full amount to keep your report clean, then steadily boost your score.'
+            },
+            settled: {
+              pill: 'Time for a Fresh Track',
+              pillCls: 'inline-block bg-blue-100 text-blue-800 text-[11px] font-extrabold px-3 py-1 rounded-full mb-3',
+              title: 'Waiting alone will not raise your score',
+              body: 'Lenders look closely at your last 6\u201312 months of fresh repayment behavior. Starting a positive track today puts your credit recovery back on track.'
+            },
+            rejected: {
+              pill: 'First: Stop Rejections',
+              pillCls: 'inline-block bg-rose-100 text-rose-800 text-[11px] font-extrabold px-3 py-1 rounded-full mb-3',
+              title: 'Repeated applications hurt your score further',
+              body: 'Every rejected application adds a hard inquiry to your report. First build a positive repayment track and improve your score, then apply again confidently.'
+            }
+          },
+          goalLabels: {
+            business: 'Goal: Qualify for a business loan again',
+            home: 'Goal: Strong score for home/vehicle loan',
+            emergency: 'Goal: Ready for emergency loan needs',
+            other: 'Goal: Ready for any future financial need'
+          }
+        }
+      };
+
+      var mainWrap = document.getElementById('main-wrap');
+      var backBar = document.getElementById('floating-back-bar');
+      var btnBack = document.getElementById('btn-back');
+      var dockApply = document.getElementById('dock-apply');
+      var dockStepHint = document.getElementById('dock-step-hint');
+      var stepCounter = document.getElementById('step-counter');
+      var progressFill = document.getElementById('progress-fill');
+      var btnHi = document.getElementById('lang-hi');
+      var btnEn = document.getElementById('lang-en');
+
+      function renderVerdictAndGoal() {
+        var c = COPY[currentLang];
+        var v = c.verdicts[selectedStatus] || c.verdicts.high;
+        var pill = document.getElementById('verdict-pill');
+        var vTitle = document.getElementById('verdict-title');
+        var vBody = document.getElementById('verdict-body');
+        if (pill) { pill.className = v.pillCls; pill.textContent = v.pill; }
+        if (vTitle) vTitle.textContent = v.title;
+        if (vBody) vBody.textContent = v.body;
+
+        var gSum = document.getElementById('goal-summary');
+        if (gSum) gSum.textContent = c.goalLabels[selectedGoal] || c.goalLabels.business;
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang === 'en' ? 'en' : 'hi';
+        document.documentElement.setAttribute('lang', currentLang);
+        var c = COPY[currentLang];
+
+        document.querySelectorAll('[data-t]').forEach(function (el) {
+          var k = el.getAttribute('data-t');
+          if (c[k] !== undefined) el.textContent = c[k];
+        });
+        document.querySelectorAll('[data-t-html]').forEach(function (el) {
+          var k = el.getAttribute('data-t-html');
+          if (c[k] !== undefined) el.innerHTML = c[k];
+        });
+
+        var wn = document.getElementById('wa-name');
+        var wp = document.getElementById('wa-phone');
+        if (wn) wn.placeholder = c.waNamePh;
+        if (wp) wp.placeholder = c.waPhonePh;
+
+        if (btnHi && btnEn) {
+          btnHi.className = (currentLang === 'hi' ? 'lang-active' : 'lang-idle') + ' text-[11px] font-extrabold px-2.5 py-0.5 rounded-full cursor-pointer transition';
+          btnEn.className = (currentLang === 'en' ? 'lang-active' : 'lang-idle') + ' text-[11px] font-extrabold px-2.5 py-0.5 rounded-full cursor-pointer transition';
+        }
+        renderVerdictAndGoal();
+        try { localStorage.setItem('cibil_funnel_lang', currentLang); } catch (e) {}
+      }
+
+      function goToStep(n) {
+        currentStep = n;
+        for (var i = 1; i <= TOTAL_STEPS; i++) {
+          var sec = document.getElementById('step-' + i);
+          if (sec) {
+            if (i === n) sec.classList.remove('hidden');
+            else sec.classList.add('hidden');
+          }
+        }
+        if (mainWrap) {
+          if (n === 6) {
+            mainWrap.classList.remove('justify-center');
+            mainWrap.classList.add('justify-start');
+          } else {
+            mainWrap.classList.add('justify-center');
+            mainWrap.classList.remove('justify-start');
+          }
+        }
+        if (stepCounter) stepCounter.textContent = n + ' / ' + TOTAL_STEPS;
+        if (progressFill) progressFill.style.width = ((n / TOTAL_STEPS) * 100).toFixed(2) + '%';
+
+        if (backBar) {
+          if (n > 1) backBar.classList.remove('hidden');
+          else backBar.classList.add('hidden');
+        }
+        if (dockApply && dockStepHint) {
+          if (n >= 5) {
+            dockApply.classList.remove('hidden');
+            dockStepHint.classList.add('hidden');
+          } else {
+            dockApply.classList.add('hidden');
+            dockStepHint.classList.remove('hidden');
+            dockStepHint.textContent = n + ' / ' + TOTAL_STEPS;
+          }
+        }
+        renderVerdictAndGoal();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      if (btnHi) btnHi.addEventListener('click', function () { applyLanguage('hi'); });
+      if (btnEn) btnEn.addEventListener('click', function () { applyLanguage('en'); });
+      if (btnBack) btnBack.addEventListener('click', function () { if (currentStep > 1) goToStep(currentStep - 1); });
+
+      document.querySelectorAll('.status-opt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedStatus = this.getAttribute('data-status') || 'high';
+          goToStep(2);
+        });
+      });
+
+      var to3 = document.getElementById('to-step-3');
+      if (to3) to3.addEventListener('click', function () { goToStep(3); });
+
+      document.querySelectorAll('.goal-opt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedGoal = this.getAttribute('data-goal') || 'business';
+          goToStep(4);
+        });
+      });
+
+      var to5 = document.getElementById('to-step-5');
+      if (to5) to5.addEventListener('click', function () { goToStep(5); });
+
+      var to6 = document.getElementById('to-step-6');
+      if (to6) to6.addEventListener('click', function () { goToStep(6); });
+
+      var restart = document.getElementById('btn-restart');
+      if (restart) restart.addEventListener('click', function () { goToStep(1); });
+
+      var toggleWa = document.getElementById('toggle-wa');
+      var waForm = document.getElementById('wa-form');
+      if (toggleWa && waForm) {
+        toggleWa.addEventListener('click', function () {
+          waForm.classList.toggle('hidden');
+        });
+      }
+
+      if (waForm) {
+        waForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var wn = document.getElementById('wa-name');
+          var wp = document.getElementById('wa-phone');
+          var err = document.getElementById('wa-error');
+          var nameVal = wn ? wn.value.trim() : '';
+          var phoneVal = wp ? wp.value.replace(/\D/g, '') : '';
+          if (!nameVal || phoneVal.length !== 10) {
+            if (err) {
+              err.textContent = COPY[currentLang].waErr;
+              err.classList.remove('hidden');
+            }
+            return;
+          }
+          if (err) err.classList.add('hidden');
+          var msg = currentLang === 'en'
+            ? 'Hello, I want help applying for the CIBIL Improvement Card.\nName: ' + nameVal + '\nMobile: ' + phoneVal
+            : 'नमस्ते, मुझे CIBIL Improvement Card के बारे में जानकारी चाहिए।\nनाम: ' + nameVal + '\nमोबाइल: ' + phoneVal;
+          window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      try {
+        var saved = localStorage.getItem('cibil_funnel_lang');
+        if (saved === 'en') applyLanguage('en');
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
